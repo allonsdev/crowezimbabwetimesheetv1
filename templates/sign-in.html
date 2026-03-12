@@ -1,0 +1,300 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <link rel="apple-touch-icon" sizes="76x76" href="{% static "img/apple-icon.png" %}">
+  <link rel="icon" type="image/png" href="{% static "img/favicon.png" %}">
+  <title>
+    Crowe Zimbabwe
+  </title>
+  <!--     Fonts and icons     -->
+  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700" rel="stylesheet" />
+  <!-- Nucleo Icons -->
+  <link rel="manifest" href="{% static "assets/img/logohit.svg" %}">
+  <link href="{% static "css/nucleo-icons.css" %}" rel="stylesheet" />
+  <link href="{% static "css/nucleo-svg.css" %}"rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <script src="https://kit.fontawesome.com/42d5adcbca.js" crossorigin="anonymous"></script>
+  <link href="{% static "css/nucleo-svg.css" %}" rel="stylesheet" />
+  <!-- CSS Files -->
+  <link id="pagestyle" href="{% static "css/soft-ui-dashboard.css" %}" rel="stylesheet" />
+  
+  <style>
+  #modalContainer {
+  border-radius: 25px;
+  background-color:rgba(0, 0, 0, 0.3);
+  position:absolute;
+  top:0;
+  width:100%;
+  height:100%;
+  left:0px;
+  z-index:10000;
+  background-image:url(tp.png); /* required by MSIE to prevent actions on lower z-index elements */
+}
+
+#alertBox {
+  position:relative;
+  width:33%;
+  min-height:100px;
+  max-height:400px;
+  margin-top:50px;
+  border:1px solid #fff;
+  border-radius: 25px;
+  background-color:#fff;
+  background-repeat:no-repeat;
+  top:30%;
+}
+
+#modalContainer > #alertBox {
+  position:fixed;
+}
+
+#alertBox h1 {
+  margin:0;
+  font:bold 1em Raleway,arial;
+  background-color:#f97352;
+  color:#FFF;
+  border-bottom:1px solid #f97352;
+  padding:10px 0 10px 5px;
+}
+
+#alertBox p {
+  height:50px;
+  padding-left:5px;
+  padding-top:30px;
+  text-align:center;
+  vertical-align:middle;
+}
+
+#alertBox #closeBtn {
+  display:block;
+  position:relative;
+  margin:10px auto 10px auto;
+  padding:7px;
+  border:0 none;
+  width:70px;
+  text-transform:uppercase;
+  text-align:center;
+  color:#FFF;
+  background-color:#f97352;
+  border-radius: 0px;
+  text-decoration:none;
+  outline:0!important;
+}
+
+/* unrelated styles */
+
+#mContainer {
+  border-radius: 25px;
+  position:relative;
+  width:600px;
+  margin:auto;
+  padding:5px;
+  border-top:2px solid #fff;
+  border-bottom:2px solid #fff;
+}
+
+h1,h2 {
+  margin:0;
+  padding:4px;
+}
+
+code {
+  font-size:1.2em;
+  color:#069;
+}
+
+#credits {
+  position:relative;
+  margin:25px auto 0px auto;
+  width:350px; 
+  font:0.7em verdana;
+}
+  </style>
+</head>
+<body class="">
+  <div class="container position-sticky z-index-sticky top-0">
+    <div class="row">
+      <div class="col-12">
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg blur blur-rounded top-0 z-index-3 shadow position-absolute my-3 py-2 start-0 end-0 mx-4">
+          <div class="container-fluid">
+            <a class="navbar-brand font-weight-bolder ms-lg-0 ms-3 " href="../pages/dashboard.html">
+              Crowe Zimbabwe
+            </a>
+            <button class="navbar-toggler shadow-none ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#navigation" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation">
+              <span class="navbar-toggler-icon mt-2">
+                <span class="navbar-toggler-bar bar1"></span>
+                <span class="navbar-toggler-bar bar2"></span>
+                <span class="navbar-toggler-bar bar3"></span>
+              </span>
+            </button>
+            <div class="collapse navbar-collapse" id="navigation">
+              <ul class="navbar-nav mx-auto">
+                <li class="nav-item">
+                  <a class="nav-link d-flex align-items-center me-2 active" aria-current="page" href="{% url 'home' %}">
+                    <i class="fa fa-chart-pie opacity-6 text-dark me-1"></i>
+                    Dashboard
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link me-2" href="{% url 'admin:index' %}">
+                    <i class="fa fa-user opacity-6 text-dark me-1"></i>
+                    Admin
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link me-2" href="">
+                    <i class="fas fa-user-circle opacity-6 text-dark me-1"></i>
+                    Need Help?
+                  </a>
+                </li>
+              </ul>
+              
+            </div>
+          </div>
+        </nav>
+        <!-- End Navbar -->
+      </div>
+    </div>
+  </div>
+  <main class="main-content  mt-0">
+    <section>
+      <div class="page-header min-vh-75">
+        <div class="container">
+          <div class="row">
+            <div class="col-xl-4 col-lg-5 col-md-6 d-flex flex-column mx-auto">
+              <div class="card card-plain mt-8">
+                <div class="card-header pb-0 text-left bg-transparent">
+                  <h3 class="font-weight-bolder text-info text-gradient">Welcome To Crowe Zimbabwe </h3>
+                  <p class="mb-0">Enter your username and password to sign in</p>
+                </div>
+                <div class="card-body">
+                  <form role="form" action="{% url 'login' %}" method="post">
+                    <label>Username</label>
+                    <div class="mb-3">
+                      <input type="text" class="form-control" placeholder="Username" name="_username" aria-label="Email" aria-describedby="email-addon">
+                    </div>
+                    <label>Password</label>
+                    <div class="mb-3">
+                      <input type="password" class="form-control" placeholder="Password" name="_password" aria-label="Password" aria-describedby="password-addon">
+                    </div>
+                    <div class="form-check form-switch">
+                      <input class="form-check-input" type="checkbox" id="rememberMe" checked="">
+                      <label class="form-check-label" for="rememberMe">Remember me</label>
+                      {%  for message in messages %}
+                      <script>
+                        window.onload=function (){
+                          alert('{{message}}')
+                        }
+                      </script>
+                      {% endfor %}
+                    </div>
+                    <div class="text-center">
+                      <button type="submit" class="btn bg-gradient-dark w-100 my-4 mb-2" >Sign In</button>
+                    </div>
+                  </form>
+                </div>
+                <div class="card-footer text-center pt-0 px-lg-2 px-1">
+                  <p class="mb-4 text-sm mx-auto">
+                  
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="oblique position-absolute top-0 h-100 d-md-block d-none me-n8">
+                <div class="oblique-image bg-cover position-absolute fixed-top ms-auto h-100 z-index-0 ms-n6" style="background-image:url('https://i.postimg.cc/YSVKY7NK/curved14.jpg')"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- -------- START FOOTER 3 w/ COMPANY DESCRIPTION WITH LINKS & SOCIAL ICONS & COPYRIGHT ------- -->
+  <footer class="footer py-5">
+    <div class="container">
+      <div class="row">
+        <div class="copyright text-center text-sm text-muted text-lg-start">
+          © <script>
+            document.write(new Date().getFullYear())
+          </script>,
+          <i class="fa fa-heart"></i>
+          <a href="" class="font-weight-bold" target="_blank">Crowe Zimbabwe</a>
+          
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- -------- END FOOTER 3 w/ COMPANY DESCRIPTION WITH LINKS & SOCIAL ICONS & COPYRIGHT ------- -->
+  <!--   Core JS Files   -->
+  <script src="{% static "js/core/popper.min.js" %}"></script>
+  <script src="{% static "js/core/bootstrap.min.js" %}"></script>
+  <script src="{% static "js/plugins/perfect-scrollbar.min.js" %}"></script>
+  <script src="{% static "js/plugins/smooth-scrollbar.min.js" %}"></script>
+  <script>
+var ALERT_TITLE = "Login";
+var ALERT_BUTTON_TEXT = "Ok";
+
+if(document.getElementById) {
+  window.alert = function(txt) {
+    createCustomAlert(txt);
+  }
+}
+
+function createCustomAlert(txt) {
+  d = document;
+
+  if(d.getElementById("modalContainer")) return;
+
+  mObj = d.getElementsByTagName("body")[0].appendChild(d.createElement("div"));
+  mObj.id = "modalContainer";
+  mObj.style.height = d.documentElement.scrollHeight + "px";
+  
+  alertObj = mObj.appendChild(d.createElement("div"));
+  alertObj.id = "alertBox";
+  if(d.all && !window.opera) alertObj.style.top = document.documentElement.scrollTop + "px";
+  alertObj.style.left = (d.documentElement.scrollWidth - alertObj.offsetWidth)/2 + "px";
+  alertObj.style.visiblity="visible";
+
+  h1 = alertObj.appendChild(d.createElement("h1"));
+  h1.appendChild(d.createTextNode(ALERT_TITLE));
+
+  msg = alertObj.appendChild(d.createElement("p"));
+  //msg.appendChild(d.createTextNode(txt));
+  msg.innerHTML = txt;
+
+  btn = alertObj.appendChild(d.createElement("a"));
+  btn.id = "closeBtn";
+  btn.appendChild(d.createTextNode(ALERT_BUTTON_TEXT));
+  btn.href = "#";
+  btn.focus();
+  btn.onclick = function() { removeCustomAlert();return false; }
+
+  alertObj.style.display = "block";
+  
+}
+
+function removeCustomAlert() {
+  document.getElementsByTagName("body")[0].removeChild(document.getElementById("modalContainer"));
+}
+  </script>
+  <script>
+    var win = navigator.platform.indexOf('Win') > -1;
+    if (win && document.querySelector('#sidenav-scrollbar')) {
+      var options = {
+        damping: '0.5'
+      }
+      Scrollbar.init(document.querySelector('#sidenav-scrollbar'), options);
+    }
+  </script>
+  <!-- Github buttons -->
+  <script async defer src="https://buttons.github.io/buttons.js"></script>
+  <!-- Control Center for Soft Dashboard: parallax effects, scripts for the example pages etc -->
+  <script src="{% static "js/soft-ui-dashboard.min.js" %}"></script>
+</body>
+
+</html>
